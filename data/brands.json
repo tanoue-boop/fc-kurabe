@@ -7549,8 +7549,8 @@
     "menu-add",
     "teishikin"
    ],
-   "franchise_fee_text": "申込金 通常45万円→期間限定10万円",
-   "initial_investment_text": "約40万円（申込金10万円＋マシン約30万円、税別・搬入設置費別）",
+   "franchise_fee_text": "加盟金（導入時のみ） 通常45万円→期間限定10万円",
+   "initial_investment_text": "約40万円（加盟金10万円＋マシン約30万円、税別・搬入設置費別）",
    "royalty_text": "ロイヤリティ0円（月額サポート費3万円／6万円／10万円の3プラン）",
    "contract_term_text": "1年（以後1年ごとの自動更新）",
    "store_count_text": null,
@@ -7559,7 +7559,7 @@
    "official_fc_url": "https://t3salon.jp/partner/",
    "source_type": "自社公開ページ（t3salon.jp/partner/）",
    "checked_date": "2026-10-20",
-   "notes": "運営会社が当サイトと同じ（株式会社mjo）",
+   "notes": "運営会社が当サイトと同じ（株式会社mjo）。2026-12-03：公式ページの表記は「加盟金（導入時のみ）45万円 → 10万円（期間限定）」（以前の「申込金」から変更）。同ページに税区分・搬入設置費の記載はない。",
    "is_own": true,
    "exits": [
     {
