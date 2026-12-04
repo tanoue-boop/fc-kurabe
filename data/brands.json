@@ -5339,12 +5339,12 @@
     "houjin",
     "mikeiken"
    ],
-   "franchise_fee_text": null,
-   "initial_investment_text": "教室の規模や物件によって異なります。詳しくは資料請求または個別相談にてご案内します。",
-   "royalty_text": "1教室の場合10% 、2～4教室の場合8％、5教室以上の場合7％",
+   "franchise_fee_text": "Aプラン 1,320,000円／Bプラン 990,000円（税込）",
+   "initial_investment_text": "本部への初期費用 Bプラン 2,539,600円／Aプラン 2,869,600円（税込）。物件取得費・内外装工事費・什器備品費・運転資金等は別途",
+   "royalty_text": "税込売上の10％＋消費税（公式トップ）。BMは1教室の場合10% 、2～4教室の場合8％、5教室以上の場合7％",
    "contract_term_text": "3年",
-   "deposit_text": null,
-   "training_fee_text": null,
+   "deposit_text": "300,000円（本部への初期費用の内訳。税込表記）",
+   "training_fee_text": "開業研修 440,000円・開業研修宿泊出張費 110,000円（税込）",
    "self_funds_text": "30万～300万 ※公的借入サポート有",
    "store_count_text": "60",
    "recruit_area": "日本全国",
@@ -5352,7 +5352,7 @@
    "official_fc_url": "http://フランチャイズ塾.net",
    "source_type": "公式・一部BM掲載値",
    "checked_date": "2026-10-20",
-   "notes": "公式FCページに加盟金・ロイヤリティ・契約期間・教室数の数値記載なし（資料請求で案内）。BM値（初期234万円、ロイヤリティ10%/8%/7%、3年、60教室）は未検証。未経験可の根拠：「学習塾の運営経験や教員免許は必要ありません。」",
+   "notes": "2026-12-04：公式の初期費用ページ（/initial/）に本部への初期費用（税込）の内訳が載った：加盟金 Aプラン1,320,000円／Bプラン990,000円、教室用テキスト代154,000円、開業研修440,000円、開業研修宿泊出張費110,000円、開校セット代165,000円、Web初期設定費55,000円、チラシデザイン作成料325,600円、保証金300,000円、合計 Aプラン2,869,600円／Bプラン2,539,600円。「日本政策金融公庫への融資申請も本部がサポートします。」トップに「ロイヤリティは 税込売上の10％＋消費税」。契約期間・教室数は公式で未確認。以下は2026-10-20時点の記録。公式FCページに加盟金・ロイヤリティ・契約期間・教室数の数値記載なし（資料請求で案内）。BM値（初期234万円、ロイヤリティ10%/8%/7%、3年、60教室）は未検証。未経験可の根拠：「学習塾の運営経験や教員免許は必要ありません。」",
    "exits": [
     {
      "type": "bm",
@@ -5368,14 +5368,14 @@
    "media_values": null,
    "asp_programs": null,
    "is_own": null,
-   "franchise_fee_yen": null,
-   "initial_investment_yen": null,
+   "franchise_fee_yen": 990000,
+   "initial_investment_yen": 2539600,
    "royalty": {
     "type": "rate",
     "rate": 10.0,
     "fixed_yen": null
    },
-   "fund_band": null,
+   "fund_band": "100-300",
    "monetized": true,
    "photo": "/img/gyoshu/juku-2.jpg"
   },
