@@ -12,7 +12,21 @@ import type { Brand, Row } from '../../lib/data';
 import { FUNDS, fundIndex, yen } from '../../lib/format';
 import s from '../../styles/Brand.module.css';
 
-type Props = { b: Brand; majorName: string; minorPage: boolean; peers: Row[]; tagNames: Record<string, string>; guides: GuideMeta[] };
+import brandPages from '../../data/brand_pages.json';
+
+// 本部ごとの追加記事（data/brand_pages.json）。無い本部は従来どおりの表示。
+type BrandSection = { h2: string; paras?: string[]; steps?: string[]; table?: { head: string[]; rows: string[][] } };
+type BrandExtra = {
+  title?: string;
+  description?: string;
+  lead?: string[];
+  sections?: BrandSection[];
+  faq?: { q: string; a: string }[];
+  links?: { href: string; label: string }[];
+  sources?: string;
+};
+
+type Props = { b: Brand; majorName: string; minorPage: boolean; peers: Row[]; tagNames: Record<string, string>; guides: GuideMeta[]; extra: BrandExtra | null };
 
 function royaltyBig(b: Brand) {
   const r = b.royalty;
@@ -50,7 +64,7 @@ function Simulator({ b }: { b: Brand }) {
   );
 }
 
-export default function BrandPage({ b, majorName, minorPage, peers, tagNames, guides }: Props) {
+export default function BrandPage({ b, majorName, minorPage, peers, tagNames, guides, extra }: Props) {
   const { has, toggle, full } = useCompare();
   const inList = has(b.slug);
   const fi = fundIndex(b.fund_band);
@@ -88,8 +102,8 @@ export default function BrandPage({ b, majorName, minorPage, peers, tagNames, gu
 
   return (
     <Layout
-      title={`${b.brand}のフランチャイズ｜加盟金・開業資金・ロイヤリティ`}
-      description={`${b.brand}のフランチャイズの加盟金、開業資金、ロイヤリティ、契約期間を出典付きで掲載。${b.minor_name}のほかの本部とも比べられます。`}
+      title={extra?.title ?? `${b.brand}のフランチャイズ｜加盟金・開業資金・ロイヤリティ`}
+      description={extra?.description ?? `${b.brand}のフランチャイズの加盟金、開業資金、ロイヤリティ、契約期間を出典付きで掲載。${b.minor_name}のほかの本部とも比べられます。`}
       crumbs={[
         { href: '/gyoshu/', label: '業種から探す' },
         { href: `/gyoshu/${b.major}/`, label: majorName },
@@ -119,6 +133,7 @@ export default function BrandPage({ b, majorName, minorPage, peers, tagNames, gu
 
       <div className={s.layout}>
         <div className={s.main}>
+          {extra?.lead && <div className={s.lead}>{extra.lead.map((p, i) => <p key={i}>{p}</p>)}</div>}
           <dl className={s.figures}>
             <div className={s.fig}>
               <dt>開業資金</dt>
@@ -159,7 +174,47 @@ export default function BrandPage({ b, majorName, minorPage, peers, tagNames, gu
             </p>
           </section>
 
+          {extra?.sections?.map((sec, i) => (
+            <section key={i} className={s.section} aria-labelledby={`ex-h-${i}`}>
+              <h2 id={`ex-h-${i}`} className={s.h2}>{sec.h2}</h2>
+              {sec.table && (
+                <table className={s.exTable}>
+                  <thead><tr>{sec.table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                  <tbody>
+                    {sec.table.rows.map((r) => (
+                      <tr key={r[0]}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>))}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              {sec.paras?.map((p, j) => <p key={j} className={s.exText}>{p}</p>)}
+              {sec.steps && <ol className={s.exSteps}>{sec.steps.map((st) => <li key={st}>{st}</li>)}</ol>}
+            </section>
+          ))}
+
           <Simulator b={b} />
+
+          {extra?.faq && (
+            <section className={s.section} aria-labelledby="faq-h">
+              <h2 id="faq-h" className={s.h2}>よくある質問</h2>
+              <dl className={s.faq}>
+                {extra.faq.map((f) => (
+                  <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          {extra?.links && (
+            <section className={s.section} aria-labelledby="rel-h">
+              <h2 id="rel-h" className={s.h2}>{b.brand}の加盟を考えるときに読みたいページ</h2>
+              <ul className={s.exLinks}>
+                {extra.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
+              </ul>
+            </section>
+          )}
+          {extra?.sources && <p className={s.source}>{extra.sources}</p>}
+
           <GuideLinks guides={guides} />
 
           {peers.length > 1 && (
@@ -191,5 +246,5 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
   const minorPage = (minorsOf(b.major).find((m) => m.slug === b.minor)?.count || 0) >= MINOR_MIN;
   const peers = BRANDS.filter((x) => x.minor === b.minor).slice(0, 12).map(toRow);
   if (!peers.some((p) => p.slug === b.slug)) peers.unshift(toRow(b));
-  return { props: { b, majorName: META.majors[b.major], minorPage, peers, tagNames: META.tags, guides: guidesFor(b.minor, b.major) } };
+  return { props: { b, majorName: META.majors[b.major], minorPage, peers, tagNames: META.tags, guides: guidesFor(b.minor, b.major), extra: (brandPages as Record<string, BrandExtra>)[b.slug] ?? null } };
 }

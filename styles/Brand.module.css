@@ -83,6 +83,23 @@
 .asideText { font-size: 13px; color: var(--sub); margin: 0 0 16px; }
 .asideActions { display: flex; flex-direction: column; gap: 10px; }
 
+/* 本部ごとの追加記事（data/brand_pages.json） */
+.lead { margin: 0 0 24px; font-size: 15px; line-height: 1.9; }
+.lead p { margin: 0 0 10px; }
+.exText { font-size: 15px; line-height: 1.9; margin: 12px 0 0; }
+.exTable { width: 100%; border-collapse: collapse; font-size: 15px; }
+.exTable th, .exTable td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.exTable thead th { font-size: 13px; color: var(--sub); border-bottom: 2px solid var(--ink); }
+.exTable tbody th { font-weight: 700; }
+.exTable tbody tr:last-child th, .exTable tbody tr:last-child td { font-weight: 700; }
+.exSteps { margin: 12px 0 0; padding-left: 1.6em; font-size: 15px; line-height: 1.9; }
+.faq { margin: 0; }
+.faq > div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.faq dt { font-weight: 700; font-size: 15px; }
+.faq dt::before { content: 'Q. '; color: var(--accent); }
+.faq dd { margin: 6px 0 0; font-size: 15px; line-height: 1.8; }
+.exLinks { margin: 0; padding-left: 1.2em; font-size: 15px; line-height: 2; }
+
 @media (max-width: 960px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
   .aside { display: none; }
