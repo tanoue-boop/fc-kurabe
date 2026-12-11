@@ -23,11 +23,14 @@ const HEADINGS: Record<string, string> = {
 };
 const heading = (slug: string, name: string) => HEADINGS[slug] ?? `${name}フランチャイズ`;
 
-export default function TagPage({ tag, name, rows, others, intro, article }: { tag: string; name: string; rows: Row[]; others: T[]; intro: Block[] | null; article: Block[] | null }) {
+// content/tag/<slug>.intro.md の frontmatter に seo_title / description があればそれを使う（{count} は掲載件数に置き換える）
+const fill = (t: string, n: number) => t.replace(/\{count\}/g, String(n));
+
+export default function TagPage({ tag, name, rows, others, intro, article, seoTitle, seoDesc }: { tag: string; name: string; rows: Row[]; others: T[]; intro: Block[] | null; article: Block[] | null; seoTitle: string | null; seoDesc: string | null }) {
   return (
     <Layout
-      title={`${heading(tag, name)}一覧（${rows.length}件）`}
-      description={`${heading(tag, name)}${rows.length}件を、開業資金・加盟金・ロイヤリティで比べられます。`}
+      title={seoTitle ? fill(seoTitle, rows.length) : `${heading(tag, name)}一覧（${rows.length}件）`}
+      description={seoDesc ? fill(seoDesc, rows.length) : `${heading(tag, name)}${rows.length}件を、開業資金・加盟金・ロイヤリティで比べられます。`}
       crumbs={[{ href: '/tag/', label: '条件から探す' }, { href: `/tag/${tag}/`, label: name }]}
     >
       <PageHead photo="/img/hero.jpg" title={heading(tag, name)} lead={`「${name}」に当てはまる本部${rows.length}件を、開業資金・加盟金・ロイヤリティで比べられます。`} />
@@ -62,13 +65,16 @@ export async function getStaticProps({ params }: { params: { tag: string } }) {
   const others = Object.entries(META.tags)
     .map(([slug, name]) => ({ slug, name, count: BRANDS.filter((b) => b.tags.includes(slug)).length }))
     .filter((t) => t.count > 0);
+  const introSec = loadSection('tag', `${params.tag}.intro`);
   return {
     props: {
       tag: params.tag,
       name: META.tags[params.tag],
       rows: BRANDS.filter((b) => b.tags.includes(params.tag)).map(toRow),
       others,
-      intro: loadSection('tag', `${params.tag}.intro`)?.blocks ?? null,
+      intro: introSec?.blocks ?? null,
+      seoTitle: introSec?.meta.seoTitle ?? null,
+      seoDesc: introSec?.meta.description ?? null,
       article: loadSection('tag', params.tag)?.blocks ?? null,
     },
   };

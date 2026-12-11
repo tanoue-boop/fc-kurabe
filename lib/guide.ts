@@ -20,6 +20,8 @@ export type GuideMeta = {
   major?: string | null;
   updated: string;
   order: number;
+  // 条件ページ（content/tag/*.intro.md）で <title> を個別に決めたいときだけ使う
+  seoTitle?: string | null;
 };
 
 export type Block = { kind: 'html'; html: string } | { kind: 'brands'; rows: Row[]; layout: 'tile' | 'row' } | { kind: 'table'; rows: Row[] };
@@ -47,6 +49,7 @@ function toMeta(slug: string, meta: Record<string, string>): GuideMeta {
     major: meta.major || null,
     updated: meta.updated,
     order: Number(meta.order ?? 99),
+    seoTitle: meta.seo_title || null,
   };
 }
 
