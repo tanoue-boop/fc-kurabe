@@ -1,11 +1,15 @@
 import Link from 'next/link';
+import GuideBlocks from '../../components/GuideBlocks';
 import Layout, { PageHead } from '../../components/Layout';
 import { BRANDS, royaltyShort, toRow } from '../../lib/data';
 import type { Row } from '../../lib/data';
 import { yen } from '../../lib/format';
+import { loadSection } from '../../lib/guide';
+import type { Block } from '../../lib/guide';
 import s from '../../styles/Ranking.module.css';
+import g from '../../styles/Guide.module.css';
 
-type Props = { ini: Row[]; roy: Row[]; roy0: Row[] };
+type Props = { ini: Row[]; roy: Row[]; roy0: Row[]; intro: Block[] | null; article: Block[] | null };
 
 function RankList({ rows, value, numbered = true }: { rows: Row[]; value: (r: Row) => string; numbered?: boolean }) {
   const Tag = numbered ? 'ol' : 'ul';
@@ -27,15 +31,16 @@ function RankList({ rows, value, numbered = true }: { rows: Row[]; value: (r: Ro
   );
 }
 
-export default function Ranking({ ini, roy, roy0 }: Props) {
+// 冒頭の要約は content/ranking/index.intro.md、一覧の後の解説は content/ranking/index.md
+export default function Ranking({ ini, roy, roy0, intro, article }: Props) {
   return (
     <Layout
-      title="フランチャイズ 条件別ランキング"
-      description="開業資金が低い順、ロイヤリティ率が低い順など、各本部が公表している数字だけで並べたフランチャイズのランキングです。"
+      title="フランチャイズランキング｜開業資金・ロイヤリティの低い順と成功率の見方"
+      description="フランチャイズ本部を開業資金の低い順・ロイヤリティ率の低い順・ロイヤリティなしで並べたランキング。人気や評価ではなく各本部の公表値だけで比較し、率の基準の違い、成功率や売上ランキングの公的な統計の有無、JFA統計で見る業種別の規模、法定開示書面で確かめる店舗数の推移、本部を選ぶ手順とよくある質問をまとめました。"
       crumbs={[{ href: '/ranking/', label: 'ランキング' }]}
     >
       <PageHead photo="/img/hero.jpg"
-        title="フランチャイズ 条件別ランキング"
+        title="フランチャイズランキング（開業資金・ロイヤリティ）"
         lead="人気や当サイトの評価ではなく、各本部が公表している数字だけで並べています。金額を確認できなかった本部は対象外です。"
       >
         <nav className={s.jump} aria-label="ランキングの種類">
@@ -45,6 +50,8 @@ export default function Ranking({ ini, roy, roy0 }: Props) {
         </nav>
       </PageHead>
 
+      {intro && <div className={g.introBox}><GuideBlocks blocks={intro} /></div>}
+
       <section id="ini" className={s.section}>
         <h2 className={s.h2}>開業資金が低い順 TOP20</h2>
         <p className={s.lead}>公表されている開業資金（初期投資）の金額が低い順です。</p>
@@ -53,7 +60,7 @@ export default function Ranking({ ini, roy, roy0 }: Props) {
 
       <section id="roy" className={s.section}>
         <h2 className={s.h2}>ロイヤリティ率が低い順 TOP20</h2>
-        <p className={s.lead}>売上に対する割合でロイヤリティを公表している本部が対象です。定額制の本部は含みません。</p>
+        <p className={s.lead}>売上などに対する割合でロイヤリティを公表している本部が対象です。定額制の本部は含みません。率をかける金額（売上・純売上など）は本部によって違います。</p>
         <RankList rows={roy} value={(r) => r.roy ?? '—'} />
       </section>
 
@@ -62,6 +69,8 @@ export default function Ranking({ ini, roy, roy0 }: Props) {
         <p className={s.lead}>毎月のロイヤリティがかからないと公表している本部です。開業資金が低い順に並べています。</p>
         <RankList rows={roy0} value={(r) => (r.ini !== null ? `開業資金 ${yen(r.ini)}` : '開業資金 —')} numbered={false} />
       </section>
+
+      {article && <article className={`${g.article} ${g.afterList}`}><GuideBlocks blocks={article} /></article>}
     </Layout>
   );
 }
@@ -76,5 +85,11 @@ export async function getStaticProps() {
   const roy0 = rows
     .filter((r) => r.royRate === 0)
     .sort((a, b) => (a.ini ?? Infinity) - (b.ini ?? Infinity));
-  return { props: { ini, roy, roy0 } };
+  return {
+    props: {
+      ini, roy, roy0,
+      intro: loadSection('ranking', 'index.intro')?.blocks ?? null,
+      article: loadSection('ranking', 'index')?.blocks ?? null,
+    },
+  };
 }
