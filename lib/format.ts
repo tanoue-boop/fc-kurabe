@@ -29,6 +29,35 @@ export function yen(v: number | null | undefined) {
   return `${v.toLocaleString()}円`;
 }
 
+// 一覧ページの meta description 用に、載せている本部の件数・開業資金の範囲・多い業種をデータから出す（推測で補わない）
+type DescRow = { ini: number | null; minor_name: string };
+export function rowsSummary(rows: DescRow[]) {
+  const ini = rows.map((r) => r.ini).filter((v): v is number => v !== null && v !== undefined);
+  const min = ini.length ? Math.min(...ini) : null;
+  const max = ini.length ? Math.max(...ini) : null;
+  const count = new Map<string, number>();
+  for (const r of rows) count.set(r.minor_name, (count.get(r.minor_name) || 0) + 1);
+  const minors = [...count.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  // 開業資金の書き方：「開業資金は10万円〜550万円（12件が公表）」。全件が公表していれば件数は付けない
+  const range = min === null ? null : min === max ? yen(min) : `${yen(min)}〜${yen(max)}`;
+  const fund = range === null ? null : `開業資金は${range}${ini.length < rows.length ? `（${ini.length}件が公表）` : ''}`;
+  return { n: rows.length, fund, minors };
+}
+
+// 一覧ページの既定の meta description（intro.md に description が無いページで使う）。
+// 業種名は「学習塾・個別指導」のように「・」を含むので、業種どうしは「、」で区切る。120字に収まるまで挙げる業種を減らす
+export function listDescription(head: string, rows: DescRow[]) {
+  const { fund, minors } = rowsSummary(rows);
+  const tail = '加盟金・ロイヤリティ・契約期間も出典付きで比べられます。';
+  const build = (k: number) => {
+    const kinds = minors.length ? `業種は${minors.slice(0, k).join('、')}${minors.length > k ? 'など' : ''}。` : '';
+    return `${head}${fund ? `${fund}。` : ''}${kinds}${tail}`;
+  };
+  let k = Math.min(3, minors.length);
+  while (k > 1 && [...build(k)].length > 120) k--;
+  return build(k);
+}
+
 // こだわり条件の表示名（data/brands.json の meta.tags と同じ）
 export const TAG_NAMES: Record<string, string> = {
   fukugyo: '副業から始められる',

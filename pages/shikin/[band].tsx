@@ -4,6 +4,7 @@ import GuideBlocks from '../../components/GuideBlocks';
 import Layout, { PageHead } from '../../components/Layout';
 import { BRANDS, META, toRow } from '../../lib/data';
 import type { Row } from '../../lib/data';
+import { listDescription } from '../../lib/format';
 import { loadSection } from '../../lib/guide';
 import type { Block } from '../../lib/guide';
 import s from '../../styles/List.module.css';
@@ -28,8 +29,9 @@ export default function FundPage({ band, name, rows, counts, intro, article, hea
   return (
     <Layout
       title={seoTitle ? fill(seoTitle, rows.length) : `開業資金${name}のフランチャイズ一覧（${rows.length}件）`}
-      description={seoDesc ? fill(seoDesc, rows.length) : `開業資金${name}のフランチャイズ本部${rows.length}件を、加盟金・ロイヤリティ・契約期間で比べられます。`}
+      description={seoDesc ? fill(seoDesc, rows.length) : listDescription(`開業資金${name}のフランチャイズ本部${rows.length}件を低い順に一覧で比較。`, rows)}
       crumbs={[{ href: '/shikin/', label: '開業資金から探す' }, { href: `/shikin/${band}/`, label: name }]}
+      image="/img/hero.jpg"
     >
       <PageHead photo="/img/hero.jpg" title={heading ? fill(heading, rows.length) : `開業資金${name}のフランチャイズ`} lead={`公表されている開業資金が${name}の本部${rows.length}件です。開業資金が低い順に並べています。`} />
       <div className={s.fundIntro}>

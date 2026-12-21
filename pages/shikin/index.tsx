@@ -1,14 +1,16 @@
 import FundRuler from '../../components/FundRuler';
 import Layout, { PageHead } from '../../components/Layout';
 import { BRANDS, META } from '../../lib/data';
+import { FUNDS } from '../../lib/format';
 import s from '../../styles/List.module.css';
 
 export default function FundIndex({ counts, known, total }: { counts: Record<string, number>; known: number; total: number }) {
   return (
     <Layout
       title="開業資金からフランチャイズを探す"
-      description="開業資金100万円以下から1,000万円超まで、金額の帯ごとにフランチャイズ本部を探せます。"
+      description={`開業資金を数字で確認できたフランチャイズ本部${known}件を、${FUNDS.map((f) => `${f.name}${counts[f.slug] ?? 0}件`).join('・')}の5つの帯に分けて探せます。`}
       crumbs={[{ href: '/shikin/', label: '開業資金から探す' }]}
+      image="/img/hero.jpg"
     >
       <PageHead photo="/img/hero.jpg" title="開業資金からフランチャイズを探す" lead="各本部が公表している開業資金（初期投資）の金額で、本部を5つの帯に分けています。" />
       <div className={s.fundIntro}>

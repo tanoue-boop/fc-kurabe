@@ -10,6 +10,7 @@ export default function GuideIndex({ guides }: { guides: GuideMeta[] }) {
       title="業種別の開業ガイド"
       description="ハウスクリーニング・結婚相談所など、業種ごとの開業の始め方・必要な資金・資格・本部の選び方をまとめています。"
       crumbs={[{ href: '/guide/', label: '開業ガイド' }]}
+      image="/img/hero.jpg"
     >
       <PageHead photo="/img/hero.jpg" title="業種別の開業ガイド" lead="業種ごとに、始め方・必要な資金・資格・本部の選び方をまとめています。" />
       <ul className={s.cards}>

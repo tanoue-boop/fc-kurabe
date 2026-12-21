@@ -43,6 +43,7 @@ export default function MinorPage({ major, majorName, minor, name, rows, sibling
         { href: `/gyoshu/${major}/`, label: majorName },
         { href: `/gyoshu/${major}/${minor}/`, label: name },
       ]}
+      image={minorPhoto(minor)}
     >
       <PageHead
         photo={minorPhoto(minor)}

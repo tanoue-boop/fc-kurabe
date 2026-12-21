@@ -89,7 +89,35 @@ export function loadSection(dir: string, slug: string) {
 }
 
 export function loadGuide(slug: string) {
-  return renderBody(fs.readFileSync(path.join(DIR, `${slug}.md`), 'utf8'), slug);
+  const raw = fs.readFileSync(path.join(DIR, `${slug}.md`), 'utf8');
+  return { ...renderBody(raw, slug), faq: extractFaq(parseFront(raw).body) };
+}
+
+export type Faq = { q: string; a: string }[];
+
+// 本文の「## よくある質問」の中の「### 質問」と、その下の段落（答え）をそのまま取り出す（構造化データ FAQPage 用）。
+// 文言は本文のまま。Markdown の記法とリンクの URL だけ外して文字にする
+function extractFaq(body: string): Faq {
+  const m = body.match(/^## よくある質問[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
+  if (!m) return [];
+  const toText = (md: string) =>
+    (marked.parse(md.replace(/^\[\[[^\]]*\]\]\s*$/gm, ''), { async: false }) as string)
+      .replace(/<\/(p|li|h\d|tr)>/g, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .split('\n').map((l) => l.trim()).filter(Boolean).join('\n');
+  // 書き方は2通り：「### 質問」＋答えの段落 ／「**Q. 質問**」＋「A. 答え」
+  const qa = /^### /m.test(m[1])
+    ? m[1].split(/^### /m).slice(1)
+    : m[1].split(/^(?=\*\*Q[.．:：])/m).filter((p) => /^\*\*Q/.test(p));
+  return qa
+    .map((part) => {
+      const i = part.indexOf('\n');
+      const q = toText(part.slice(0, i < 0 ? undefined : i)).replace(/^Q[.．:：]\s*/, '');
+      const a = i < 0 ? '' : toText(part.slice(i + 1)).replace(/^A[.．:：]\s*/, '');
+      return { q, a };
+    })
+    .filter((x) => x.q && x.a);
 }
 
 function renderBody(raw: string, slug: string) {

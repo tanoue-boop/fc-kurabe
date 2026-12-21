@@ -50,6 +50,7 @@ export default function Compare({ rows }: { rows: Row[] }) {
       title="フランチャイズ本部の比較表"
       description="気になるフランチャイズ本部を最大4つ選んで、開業資金・加盟金・ロイヤリティ・契約期間を並べて比べられます。"
       crumbs={[{ href: '/compare/', label: '比較表' }]}
+      noindex
     >
       <PageHead title="フランチャイズ本部の比較表" lead={`気になる本部を${COMPARE_MAX}つまで選んで、金額と条件を横に並べて比べられます。`} />
 

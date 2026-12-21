@@ -38,6 +38,7 @@ export default function Ranking({ ini, roy, roy0, intro, article }: Props) {
       title="フランチャイズランキング｜開業資金・ロイヤリティの低い順と成功率の見方"
       description="フランチャイズ本部を開業資金の低い順・ロイヤリティ率の低い順・ロイヤリティなしで並べたランキング。人気や評価ではなく各本部の公表値だけで比較し、率の基準の違い、成功率や売上ランキングの公的な統計の有無、JFA統計で見る業種別の規模、法定開示書面で確かめる店舗数の推移、本部を選ぶ手順とよくある質問をまとめました。"
       crumbs={[{ href: '/ranking/', label: 'ランキング' }]}
+      image="/img/hero.jpg"
     >
       <PageHead photo="/img/hero.jpg"
         title="フランチャイズランキング（開業資金・ロイヤリティ）"

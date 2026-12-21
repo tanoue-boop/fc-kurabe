@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
 import BrandCard from '../components/BrandCard';
 import BrandList from '../components/BrandList';
-import Layout from '../components/Layout';
+import Layout, { ORGANIZATION } from '../components/Layout';
 import { BRANDS, META, majorsWithCount, toRow } from '../lib/data';
 import type { Row } from '../lib/data';
 import { FUNDS, SITE_NAME, majorPhoto, minorPhoto, yen } from '../lib/format';
@@ -55,6 +55,11 @@ export default function Home({ rows, majors, fundCounts, tags, featured, sample,
     <Layout
       title={SITE_NAME}
       description={`フランチャイズ・独立開業の本部${total}件を、業種・開業資金・加盟金・ロイヤリティで比較できます。金額は公式ページなどで確認した数字を、出典と確認日を付けて掲載しています。`}
+      image="/img/hero.jpg"
+      jsonLd={[
+        { '@type': 'WebSite', '@id': 'https://fc-kurabe.com/#website', name: SITE_NAME, url: 'https://fc-kurabe.com/', inLanguage: 'ja', publisher: { '@id': ORGANIZATION['@id'] } },
+        ORGANIZATION,
+      ]}
     >
       {/* ファーストビュー */}
       <section className={s.hero}>

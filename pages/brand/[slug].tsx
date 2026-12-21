@@ -104,6 +104,7 @@ export default function BrandPage({ b, majorName, minorPage, peers, tagNames, gu
     <Layout
       title={extra?.title ?? `${b.brand}のフランチャイズ｜加盟金・開業資金・ロイヤリティ`}
       description={extra?.description ?? `${b.brand}のフランチャイズの加盟金、開業資金、ロイヤリティ、契約期間を出典付きで掲載。${b.minor_name}のほかの本部とも比べられます。`}
+      image={b.photo}
       crumbs={[
         { href: '/gyoshu/', label: '業種から探す' },
         { href: `/gyoshu/${b.major}/`, label: majorName },

@@ -7,7 +7,7 @@ import BrandList from '../../../components/BrandList';
 import Layout, { PageHead } from '../../../components/Layout';
 import { BRANDS, META, MINOR_MIN, minorsOf, toRow } from '../../../lib/data';
 import type { Row } from '../../../lib/data';
-import { majorPhoto } from '../../../lib/format';
+import { listDescription, majorPhoto } from '../../../lib/format';
 import s from '../../../styles/List.module.css';
 import g from '../../../styles/Guide.module.css';
 
@@ -35,8 +35,9 @@ export default function MajorPage({ major, name, rows, minors, guides, intro, ar
   return (
     <Layout
       title={seoTitle ? fill(seoTitle, n) : `${name}のフランチャイズ一覧・比較`}
-      description={seoDesc ? fill(seoDesc, n) : `${name}のフランチャイズ本部${n}件を、開業資金・加盟金・ロイヤリティ・契約期間で比べられます。`}
+      description={seoDesc ? fill(seoDesc, n) : listDescription(`${name}のフランチャイズ本部${n}件を一覧で比較。`, rows)}
       crumbs={[{ href: '/gyoshu/', label: '業種から探す' }, { href: `/gyoshu/${major}/`, label: name }]}
+      image={majorPhoto(major)}
     >
       <PageHead
         photo={majorPhoto(major)}

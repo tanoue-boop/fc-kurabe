@@ -3,6 +3,7 @@ import BrandList from '../../components/BrandList';
 import Layout, { PageHead } from '../../components/Layout';
 import { BRANDS, META, toRow } from '../../lib/data';
 import type { Row } from '../../lib/data';
+import { listDescription } from '../../lib/format';
 import GuideBlocks from '../../components/GuideBlocks';
 import { loadSection } from '../../lib/guide';
 import type { Block } from '../../lib/guide';
@@ -30,8 +31,9 @@ export default function TagPage({ tag, name, rows, others, intro, article, seoTi
   return (
     <Layout
       title={seoTitle ? fill(seoTitle, rows.length) : `${heading(tag, name)}一覧（${rows.length}件）`}
-      description={seoDesc ? fill(seoDesc, rows.length) : `${heading(tag, name)}${rows.length}件を、開業資金・加盟金・ロイヤリティで比べられます。`}
+      description={seoDesc ? fill(seoDesc, rows.length) : listDescription(`「${name}」に当てはまるフランチャイズ本部${rows.length}件の一覧です。`, rows)}
       crumbs={[{ href: '/tag/', label: '条件から探す' }, { href: `/tag/${tag}/`, label: name }]}
+      image="/img/hero.jpg"
     >
       <PageHead photo="/img/hero.jpg" title={heading(tag, name)} lead={`「${name}」に当てはまる本部${rows.length}件を、開業資金・加盟金・ロイヤリティで比べられます。`} />
       <nav className={s.subNav} aria-label="ほかの条件">

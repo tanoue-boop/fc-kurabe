@@ -20,27 +20,61 @@ const NAV = [
   { href: '/guide/', label: '開業ガイド' },
 ];
 
+// 構造化データの運営者（サイト内に運営者ページは無いため url はサイトのトップ）
+export const ORGANIZATION = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: '株式会社mjo-style', url: `${SITE_URL}/` };
+
 type Props = {
   title: string;
   description: string;
   children: ReactNode;
   crumbs?: { href: string; label: string }[];
   wide?: boolean;
+  // ページごとに足す構造化データ（BreadcrumbList は Layout が crumbs から作る）
+  jsonLd?: Record<string, unknown>[];
+  // og:image にする画像（ページに表示している既存の画像だけ渡す）。/ から始まるパスか絶対URL
+  image?: string | null;
+  noindex?: boolean;
 };
 
-export default function Layout({ title, description, children, crumbs }: Props) {
+export default function Layout({ title, description, children, crumbs, jsonLd, image, noindex }: Props) {
   const { asPath, pathname } = useRouter();
   const { list } = useCompare();
   const canonical = SITE_URL + asPath.split(/[?#]/)[0];
+  const isTop = pathname === '/';
   const full = title === SITE_NAME ? `${SITE_NAME}｜フランチャイズ本部を開業資金・加盟金・ロイヤリティで比較` : `${title}｜${SITE_NAME}`;
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ href: '/', label: 'トップ' }, ...(crumbs ?? [])].map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      item: SITE_URL + c.href,
+    })),
+  };
+  const ld: Record<string, unknown>[] = [breadcrumb, ...(jsonLd ?? []).map((x) => ({ '@context': 'https://schema.org', ...x }))];
+  const ogImage = image ? (image.startsWith('http') ? image : SITE_URL + image) : null;
   return (
     <>
       <Head>
         <title>{full}</title>
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {noindex && <meta name="robots" content="noindex,follow" />}
         <link rel="canonical" href={canonical} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <meta property="og:title" content={full} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content={isTop ? 'website' : 'article'} />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:locale" content="ja_JP" />
+        {ogImage && <meta property="og:image" content={ogImage} />}
+        <meta name="twitter:card" content="summary" />
+        {ld.map((x, i) => (
+          // "</" を含む文字列でも script が途中で閉じないようにする
+          <script key={`ld${i}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(x).replace(/</g, '\\u003c') }} />
+        ))}
       </Head>
       {GA_ID && (
         // 本番ドメインだけで計測する（vercel.app・localhostは送らない）
