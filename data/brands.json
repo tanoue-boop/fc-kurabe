@@ -1892,10 +1892,10 @@
    "store_count_text": "190店舗",
    "recruit_area": null,
    "target": "個人・法人",
-   "official_fc_url": null,
+   "official_fc_url": "https://bupura.jp/franchise",
    "source_type": "BMフランチャイズ掲載値",
    "checked_date": "2026-10-20",
-   "notes": "検索で本部（株式会社SPEED spring）の公式FC募集ページを特定できず。BM掲載値のまま。",
+   "notes": "公式FC募集ページ（bupura.jp/franchise）を2026-12-23に確認。加盟金・開業資金・ロイヤリティ・契約期間の記載はなく、金額はBM掲載値のまま。公式の店舗数推移は210店舗（2026年3月現在）。運営会社は2026年3月17日にエアトリの連結子会社。",
    "exits": [
     {
      "type": "bm",
