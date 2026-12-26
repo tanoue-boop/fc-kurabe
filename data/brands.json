@@ -1292,10 +1292,10 @@
    "store_count_text": "465社",
    "recruit_area": "全国 全てオンラインで完結します！",
    "target": "個人・法人",
-   "official_fc_url": null,
+   "official_fc_url": "https://capitalnavi.jp/",
    "source_type": "BMフランチャイズ掲載値",
    "checked_date": "2026-10-20",
-   "notes": "検索で一般社団法人名在会「キャピタルナビ」の公式加盟募集ページを特定できず。BM掲載値のまま。",
+   "notes": "公式の募集サイト（capitalnavi.jp「請求書の買取パートナー募集」）と名在会のサイト（meizaikai.or.jp/franchise）を2026-12-26に確認。加盟金・開業資金・契約期間・ロイヤリティ率の記載はなく、金額はBM掲載値のまま。公式はロイヤリティを「利益に応じた変動制」、買取資金は加盟者が用意としている。",
    "exits": [
     {
      "type": "bm",
