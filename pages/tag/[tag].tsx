@@ -27,7 +27,26 @@ const heading = (slug: string, name: string) => HEADINGS[slug] ?? `${name}フラ
 // content/tag/<slug>.intro.md の frontmatter に seo_title / description があればそれを使う（{count} は掲載件数に置き換える）
 const fill = (t: string, n: number) => t.replace(/\{count\}/g, String(n));
 
+// 開業資金の金額帯と条件で絞り込めるようにする条件ページ（一覧は開業資金の安い順）
+const FILTER_TAGS = ['teishikin'];
+
 export default function TagPage({ tag, name, rows, others, intro, article, seoTitle, seoDesc }: { tag: string; name: string; rows: Row[]; others: T[]; intro: Block[] | null; article: Block[] | null; seoTitle: string | null; seoDesc: string | null }) {
+  // 金額帯・条件の絞り込みを一覧の上に出し、ほかの条件へのリンクは一覧の後ろに回すページ
+  const filterPage = FILTER_TAGS.includes(tag);
+  const otherNav = (
+    <nav className={s.subNav} aria-label="ほかの条件">
+      <p className={s.subNavLabel}>ほかの条件</p>
+      <ul className={s.chips}>
+        {others.map((t) => (
+          <li key={t.slug}>
+            <Link href={`/tag/${t.slug}/`} className={s.chip} aria-current={t.slug === tag ? 'page' : undefined}>
+              {t.name}<span className="num">{t.count}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
   return (
     <Layout
       title={seoTitle ? fill(seoTitle, rows.length) : `${heading(tag, name)}一覧（${rows.length}件）`}
@@ -36,20 +55,10 @@ export default function TagPage({ tag, name, rows, others, intro, article, seoTi
       image="/img/hero.jpg"
     >
       <PageHead photo="/img/hero.jpg" title={heading(tag, name)} lead={`「${name}」に当てはまる本部${rows.length}件を、開業資金・加盟金・ロイヤリティで比べられます。`} />
-      <nav className={s.subNav} aria-label="ほかの条件">
-        <p className={s.subNavLabel}>ほかの条件</p>
-        <ul className={s.chips}>
-          {others.map((t) => (
-            <li key={t.slug}>
-              <Link href={`/tag/${t.slug}/`} className={s.chip} aria-current={t.slug === tag ? 'page' : undefined}>
-                {t.name}<span className="num">{t.count}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {!filterPage && otherNav}
       {intro && <div className={g.introBox}><GuideBlocks blocks={intro} /></div>}
-      <BrandList rows={rows} initialSort={tag === 'teishikin' ? 'ini' : 'default'} />
+      <BrandList rows={rows} initialSort={filterPage ? 'ini' : 'default'} filters={filterPage} />
+      {filterPage && otherNav}
       {article && <article className={`${g.article} ${g.afterList}`}><GuideBlocks blocks={article} /></article>}
     </Layout>
   );
